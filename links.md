@@ -1,4 +1,4 @@
 # Useful Links
 
-- [Booking calendar](facility/reservation/step_by_step)
+- [Booking calendar](https://reservation.unf-montreal.ca/Web/schedule.php)
 - [Rates](rate)
