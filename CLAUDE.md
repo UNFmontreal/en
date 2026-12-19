@@ -31,7 +31,7 @@ documents/                # screening forms (+ PDFs), logos, rates
 images/                   # logo, team photos and documentation images
 custom.css
 .claude/skills/verify/    # /verify skill: checks fr and en match (identical in both repos)
-.github/workflows/        # GitHub Actions deploy workflow
+.github/workflows/        # GitHub Actions deploy workflow, and verify.yml (fr/en check, identical in both repos)
 ```
 
 ## Bilingual site — mandatory rules
@@ -47,7 +47,8 @@ Any pull request that changes the site — `*.md` pages, `myst.yml`, `images/`, 
 - Use the local clone at `../fr`; if it is missing, `gh repo clone UNFmontreal/fr ../fr`. Start from an up-to-date `main`.
 - A content change normally starts in French. If it starts here, write the French version too, and keep wording faithful in both directions.
 - Translate human-readable text only (headings, paragraphs, table cells, link text, card titles, alt text, frontmatter `title`/`description`). Keep MyST directives, frontmatter keys, links, URLs, emails, image and file paths, markdown formatting and inline HTML exactly as they are. Copy new or changed files in `images/` and `documents/` byte for byte.
-- Changes to repo plumbing (CI, `README.md`, `CLAUDE.md`, `.claude/`) need a companion pull request only when the same change applies to `fr`. The `.claude/skills/verify/` files must stay identical in both repos.
+- Copy phone numbers character for character, with the same spaces and dashes. The `/verify` number check reads a space as a thousands separator (as in `1 500 $`), so `514 340 3540` on one side and `514-340-3540` on the other is reported as a mismatch.
+- Changes to repo plumbing (CI, `README.md`, `CLAUDE.md`, `.claude/`) need a companion pull request only when the same change applies to `fr`. The `.claude/skills/verify/` files and `.github/workflows/verify.yml` must stay identical in both repos.
 
 ### Mandatory `/verify`
 
@@ -57,7 +58,9 @@ Run `/verify` (`.claude/skills/verify/SKILL.md`) with both branches checked out:
 - after every later revision to it (in either repo),
 - and before saying it is ready.
 
-A pull request is not ready while `/verify` fails. Put the `/verify` report in both pull request descriptions and keep it current.
+The `Verify fr/en match` GitHub Action runs the structural check of `/verify` (`compare_sites.py`) on every pull request, against the companion branch, so it also catches changes made outside Claude Code (e.g. in GitHub's web editor). It must pass, but it does not replace `/verify`: the content review still has to be done by reading.
+
+A pull request is not ready while `/verify` or the Action fails. Put the `/verify` report in both pull request descriptions and keep it current.
 
 ## Build locally
 
