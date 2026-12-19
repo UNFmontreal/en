@@ -47,6 +47,7 @@ Any pull request that changes the site — `*.md` pages, `myst.yml`, `images/`, 
 - Use the local clone at `../fr`; if it is missing, `gh repo clone UNFmontreal/fr ../fr`. Start from an up-to-date `main`.
 - A content change normally starts in French. If it starts here, write the French version too, and keep wording faithful in both directions.
 - Translate human-readable text only (headings, paragraphs, table cells, link text, card titles, alt text, frontmatter `title`/`description`). Keep MyST directives, frontmatter keys, links, URLs, emails, image and file paths, markdown formatting and inline HTML exactly as they are. Copy new or changed files in `images/` and `documents/` byte for byte.
+- Copy phone numbers character for character, with the same spaces and dashes. The `/verify` number check reads a space as a thousands separator (as in `1 500 $`), so `514 340 3540` on one side and `514-340-3540` on the other is reported as a mismatch.
 - Changes to repo plumbing (CI, `README.md`, `CLAUDE.md`, `.claude/`) need a companion pull request only when the same change applies to `fr`. The `.claude/skills/verify/` files and `.github/workflows/verify.yml` must stay identical in both repos.
 
 ### Mandatory `/verify`
